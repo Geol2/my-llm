@@ -1,4 +1,4 @@
-from utils.Normalization import Normalization
+from v1.Normalization import Normalization
 
 class SimpleTokenizerV1:
     def __init__(self, vocab):

@@ -30,7 +30,12 @@ with open("00_the-verdict.txt", "r", encoding="utf-8") as f:
     print(f"x:{x}")
     print(f"y:     {y}")
 
+    # for i in range(1, context_size + 1):
+    #     context = enc_sample[:i]
+    #     desired = enc_sample[i]
+    #     print(context, "--->", desired)
+        
     for i in range(1, context_size + 1):
-        context = enc_sample[:1]
+        context = enc_sample[:i]
         desired = enc_sample[i]
-        print(context, "--->", desired)
+        print(tokenizer.decode(context), "--->", tokenizer.decode([desired]))

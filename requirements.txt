@@ -1,7 +1,8 @@
 tiktoken>=0.13.0
+torch>=2.0.1
+numpy>=2.0
 
 # 이후 장에서 필요해지면 주석을 해제하세요
-# torch>=2.0.1
 # numpy>=2.0
 # matplotlib>=3.8
 # pandas>=2.0

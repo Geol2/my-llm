@@ -52,14 +52,21 @@ token_embedding_layer = torch.nn.Embedding(vocab_size, output_dim)
 
 
 tokenizer = Tokenizer()
-tokenizer.raw_text = "00_the-verdict.txt"
+tokenizer.file_path = "00_the-verdict.txt"   # 경로를 넣고
+raw_text = tokenizer.open()                  # 파일을 읽어야 내용이 들어온다
 
 max_length = 4
 dataloader = create_dataloader_v1(
-    tokenizer.raw_text, batch_size=8, max_length=max_length, stride=max_length, shuffle=False
+    raw_text, batch_size=8, max_length=max_length, stride=max_length, shuffle=False
 )
 data_iter = iter(dataloader)
 inputs, targets = next(data_iter)
 
 print("토큰 ID:\n", inputs)
 print("\n입력 크기:\n", inputs.shape)
+
+token_embeddings = token_embedding_layer(inputs)
+print("====== 사이즈 ======")
+print(token_embeddings.shape)
+
+context_length = max_length
